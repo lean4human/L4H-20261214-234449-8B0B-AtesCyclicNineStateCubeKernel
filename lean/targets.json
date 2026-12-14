@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-234449-8B0B-AtesCyclicNineStateCubeKernel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7deff1f1565b6d7d378470a0bba368979ff037253d444a94dacf102d069c141d",
+      "source": {
+        "revision": "5a316a74b5d330f95941729292ee2f227ec632d0",
+        "path": "README.md",
+        "sha256": "e199c89e90bb15b85e4dbe1bfa97bc3f41184aca4d5a6532aa811e95fd1ebced",
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Printed page thirty-three, final paragraph of Problem Seven dot One, part B. The final sentence identifies the eighteen families in the unresolved order-nine case.",
+        "prior_credit": "Fırat Ateş posed the general kernel question, singled out the eighteen order-nine families, and reported that their kernels lie in the subgroup of order three. Trureturing’s fixed solution gives the unique parametrization of all eighteen families and determines each kernel. The kernel is trivial for the nine families with positive sign and is the subgroup of order three for the nine families with negative sign."
+      },
+      "reading": {
+        "en": {
+          "statement": "This problem concerns the eighteen admissible families in the unresolved order-nine case that Fırat Ateş singled out in the final paragraph of Problem 7.1(b) on printed page 33, with $G=\\mathbb{Z}/9\\mathbb{Z}$, $H=3G$, and $n=3$. Determine the kernel of $\\iota_\\theta$ for each family.\n\nThe following unique parametrization and exact kernel criterion come from Trureturing’s fixed solution. Prove that a family satisfies the stated assumptions exactly when it has the form below for a unique choice of $r\\in\\{1,-1\\}$ and $a,b\\in\\{0,1,2\\}$. For $h\\in\\{0,1,2\\}$ the base map is given modulo nine by\n$$\n\\kappa(3h)=3rh,\\qquad\n\\kappa(1+3h)=2+3a+3rh,\\qquad\n\\kappa(2+3h)=1+3b+3rh.\n$$\nThe other outputs are $\\theta_i(g)=\\kappa(t_i+g)-\\kappa(t_i)$, where $t_i$ is the representative of $i$ in $\\{0,1,2\\}$. Prove that the kernel is $\\{0\\}$ for $r=1$ and $H$ for $r=-1$, for every $a,b$.",
+          "title": "Ateş’s kernel question for the cyclic group of order nine",
+          "value": "The sign of the base map on the subgroup of order three determines the exact kernel for each of the eighteen families after all state cubes are imposed."
+        },
+        "zh": {
+          "statement": "本题处理 Fırat Ateş 在原文第 7.1(b) 问最后一段（印刷第 33 页）指出的十八族九阶未决情形，其中 $G=\\mathbb{Z}/9\\mathbb{Z}$，$H=3G$，$n=3$。求每一族容许输出映射所对应的 $\\iota_\\theta$ 的核。\n\n下述唯一参数化和精确核判据来自 Trureturing 团队的固定解答。证明一族输出映射满足题设条件，当且仅当它由下述公式给出，其中参数 $r\\in\\{1,-1\\}$ 和 $a,b\\in\\{0,1,2\\}$ 的取法唯一。 对 $h\\in\\{0,1,2\\}$，基准映射在模九意义下满足\n$$\n\\kappa(3h)=3rh,\\qquad\n\\kappa(1+3h)=2+3a+3rh,\\qquad\n\\kappa(2+3h)=1+3b+3rh.\n$$\n其余输出映射为 $\\theta_i(g)=\\kappa(t_i+g)-\\kappa(t_i)$，其中 $t_i$ 是 $i$ 在 $\\{0,1,2\\}$ 中的代表元。证明对每一对 $a,b$，当 $r=1$ 时，核为 $\\{0\\}$，当 $r=-1$ 时，核为 $H$。",
+          "title": "Ateş 关于九阶循环群的核问题",
+          "value": "施加全部状态的立方关系后，基准映射在三阶子群上的符号决定了十八族中每一族的精确核。"
+        }
+      }
+    }
+  }
 }
