@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7deff1f1565b6d7d378470a0bba368979ff037253d444a94dacf102d069c141d",
-      "source": {
-        "revision": "5a316a74b5d330f95941729292ee2f227ec632d0",
-        "path": "README.md",
-        "sha256": "e199c89e90bb15b85e4dbe1bfa97bc3f41184aca4d5a6532aa811e95fd1ebced",
-        "authors": [
-          "Fırat Ateş"
-        ],
-        "locator": "Printed page thirty-three, final paragraph of Problem Seven dot One, part B. The final sentence identifies the eighteen families in the unresolved order-nine case.",
-        "prior_credit": "Fırat Ateş posed the general kernel question, singled out the eighteen order-nine families, and reported that their kernels lie in the subgroup of order three. Trureturing’s fixed solution gives the unique parametrization of all eighteen families and determines each kernel. The kernel is trivial for the nine families with positive sign and is the subgroup of order three for the nine families with negative sign."
-      },
       "reading": {
         "en": {
           "statement": "This problem concerns the eighteen admissible families in the unresolved order-nine case that Fırat Ateş singled out in the final paragraph of Problem 7.1(b) on printed page 33, with $G=\\mathbb{Z}/9\\mathbb{Z}$, $H=3G$, and $n=3$. Determine the kernel of $\\iota_\\theta$ for each family.\n\nThe following unique parametrization and exact kernel criterion come from Trureturing’s fixed solution. Prove that a family satisfies the stated assumptions exactly when it has the form below for a unique choice of $r\\in\\{1,-1\\}$ and $a,b\\in\\{0,1,2\\}$. For $h\\in\\{0,1,2\\}$ the base map is given modulo nine by\n$$\n\\kappa(3h)=3rh,\\qquad\n\\kappa(1+3h)=2+3a+3rh,\\qquad\n\\kappa(2+3h)=1+3b+3rh.\n$$\nThe other outputs are $\\theta_i(g)=\\kappa(t_i+g)-\\kappa(t_i)$, where $t_i$ is the representative of $i$ in $\\{0,1,2\\}$. Prove that the kernel is $\\{0\\}$ for $r=1$ and $H$ for $r=-1$, for every $a,b$.",
@@ -35,7 +23,43 @@
           "title": "Ateş 关于九阶循环群的核问题",
           "value": "施加全部状态的立方关系后，基准映射在三阶子群上的符号决定了十八族中每一族的精确核。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "三态索引相加后模三回绕，输入相加后模九回绕。三条公式覆盖 h = 0 与 h = 2。g = 0 在两种核内，g = 3 或 6 仅在负号核内，约化非零的 g 在两个分支中都存活。",
+        "correspondence": {
+          "conclusion": "分支条件等价于存在唯一的参数组 r、a、b。对于每组参数和每个 g，g 的自然像为单位元当且仅当正号时 g = 0，负号时 g ∈ H。两个符号各有九族。唯一参数化与精确核判据来自 Trureturing 的固定解答。 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/FiniteGroups/CosetActions/AtesC9Kernel.lean#L342-L353 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/FiniteGroups/CosetActions/AtesC9Kernel.lean#L601-L619",
+          "correspondence": "Target 第 5 至 27 行定义模三约化、代表元、输出公式与分支。第 29 至 57 行用自由群的四类关系给出完整表示和自然同态。第 60 至 64 行全称量化整个映射族，先陈述分支与唯一参数组的等价，再逐参数、逐元素陈述核成员关系。Bool 的 false 对应 r = 1，true 对应 r = −1。 https://github.com/lean4human/L4H-20261214-234449-8B0B-AtesCyclicNineStateCubeKernel/blob/5a316a74b5d330f95941729292ee2f227ec632d0/README.md https://github.com/lean4human/L4H-20261214-234449-8B0B-AtesCyclicNineStateCubeKernel/blob/5a316a74b5d330f95941729292ee2f227ec632d0/lean/targets/proposition/Target.lean",
+          "definitions": "印刷第 2 页以右陪集 Ha 为状态，式 (1) 给出双射族的余循环，式 (2) 给出右陪集转移的混合关系，式 (9) 由基准输出恢复各态。第 3 页定义在相对表示中对每个状态施加 n 次幂所得的 Mₙ，第 6 页式 (11) 给出以基准状态表示各生成元的公式。取 G 为九阶循环群后，右陪集由模三约化编号。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=3 https://arxiv.org/pdf/2612.18299v1#page=6",
+          "hypotheses": "对任意映射族 θ，分支要求每态双射、所有状态和两个输入满足余循环、存在一个输入使基准映射移动该输入的陪集，并存在一个状态使其输出映射三次迭代异于恒等。后两个存在量词各有自己的变量。",
+          "reviewer": "site-review-9dLjIZoWBfl3axi09hl7imLfYBONGiSSZ5plfSZ9UTI",
+          "scope": "冻结修订覆盖原文点出的十八族九阶特例。一般第 7.1(b) 问允许一般 G、H、n。第 7.1(a) 问考察所有状态输出的 n 次迭代均为恒等时右因子 Kₙ 的有限性。第 7.2 问考察保陪集分支的 N 在各态输出下的不变性，第 7.3 问考察推论 6.3 是否蕴含保陪集。固定 dossier、Blueprint 与 Library 分别定位九阶解、两项形式定理和论文来源。 https://arxiv.org/pdf/2612.18299v1#page=32 https://arxiv.org/pdf/2612.18299v1#page=33 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Problems/ates-2026-c9-kernel-problem-7-1-b.md https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Blueprint/D5/S3/FiniteGroups/CosetActions/AtesC9Kernel.scribe.cs https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/Library/Algebra/ates2026cosetgenerators.md",
+          "source_statement": "Fırat Ateş 在 arXiv:2612.18299v1 的第 7.1(b) 问询问一般自然映射 G → Mₙ 的核。印刷第 33 页与 PDF 第 33 页相同。该问末段点出 G = ℤ/9ℤ、H = 3G、n = 3 的十八族作为作者尚未判定的最小情形，并报告核包含于 H。冻结题面逐族求核。 https://arxiv.org/pdf/2612.18299v1#page=33"
+        },
+        "dependencies": "Target 使用 Mathlib 中的 ZMod、Fin、函数迭代、FreeGroup、PresentedGroup 和 Multiplicative。上游分类使用余循环及陪集协变性。核证明使用模三商见证、立方关系与求逆共轭，以及特征十九上的三阶矩阵表示。 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/FiniteGroups/CosetActions/AtesC9Kernel.lean#L226-L353 https://github.com/the-omega-institute/trureturing/blob/47e078ebe06494c338b834320ab1e9f79e911982/D5/S3/FiniteGroups/CosetActions/AtesC9Kernel.lean#L405-L619",
+        "domains": "输入取 ZMod 9，状态取 ZMod 3。H 为模三约化的零纤维 {0, 3, 6}。候选 θ 取全体三状态映射族。参数取 Bool × Fin 3 × Fin 3，其中两个 Fin 3 分量分别取 0、1、2。自然同态将定义域的加法零写成 Multiplicative 包装下的单位元。",
+        "evidence": {
+          "audit_sha256": "60d02fc5ff42c96c94875aaeb1190c5c7aa4eaa63955dfde0cfd5545d8c5e026",
+          "owner_pull_request": 1,
+          "proposal_sha256": "516ec00a1d1f7b3c9515996a210ae4a3a9be53f7ec43d6b03120872b62d0e509"
+        },
+        "nonvacuity": "例如 a = b = 0 时，两个符号都给出 θ₀(1) = 2，且各态的第三次迭代把 1 的剩余类送到 2。正号给出 κ(3) = 3，负号给出 κ(3) = 6。两个具体族均满足分支，并分别实现平凡核和 H。",
+        "preparer": "site-publication-5a316a74b5d330f95941729292ee2f227ec632d0",
+        "reviewer": "site-review-9dLjIZoWBfl3axi09hl7imLfYBONGiSSZ5plfSZ9UTI",
+        "source_sha256": "e199c89e90bb15b85e4dbe1bfa97bc3f41184aca4d5a6532aa811e95fd1ebced",
+        "target_digest": "7deff1f1565b6d7d378470a0bba368979ff037253d444a94dacf102d069c141d"
+      },
+      "source": {
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Printed page thirty-three, final paragraph of Problem Seven dot One, part B. The final sentence identifies the eighteen families in the unresolved order-nine case.",
+        "path": "README.md",
+        "prior_credit": "Fırat Ateş posed the general kernel question, singled out the eighteen order-nine families, and reported that their kernels lie in the subgroup of order three. Trureturing’s fixed solution gives the unique parametrization of all eighteen families and determines each kernel. The kernel is trivial for the nine families with positive sign and is the subgroup of order three for the nine families with negative sign.",
+        "revision": "5a316a74b5d330f95941729292ee2f227ec632d0",
+        "sha256": "e199c89e90bb15b85e4dbe1bfa97bc3f41184aca4d5a6532aa811e95fd1ebced"
+      },
+      "state": "ready",
+      "target_digest": "7deff1f1565b6d7d378470a0bba368979ff037253d444a94dacf102d069c141d"
     }
   }
 }
